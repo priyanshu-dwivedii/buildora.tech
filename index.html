@@ -1787,35 +1787,29 @@
       window.bhImgs = imgs;
 
       function load(i) {
+        const url = FRAMES + String(i).padStart(3, '0') + EXT;
+        const finish = (bmp) => {
+          imgs[i] = bmp || null;
+          bar.style.transform = `scaleX(${++loaded / COUNT})`;
+          if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
+            updateDoorCanvases();
+          }
+          if (loaded === COUNT) {
+            setTimeout(() => bar.style.opacity = 0, 400);
+            updateDoorCanvases();
+          }
+        };
+        if (typeof fetch === 'function' && typeof createImageBitmap === 'function') {
+          return fetch(url)
+            .then(r => (r.ok ? r.blob() : Promise.reject()))
+            .then(blob => createImageBitmap(blob))
+            .then(finish, () => finish(null));
+        }
         return new Promise(res => {
           const im = new Image(); im.decoding = 'async';
-          im.onload = () => {
-            const finish = (bitmap) => {
-              imgs[i] = bitmap || im;
-              bar.style.transform = `scaleX(${++loaded / COUNT})`;
-              if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
-                updateDoorCanvases();
-              }
-              if (loaded === COUNT) {
-                setTimeout(() => bar.style.opacity = 0, 400);
-                updateDoorCanvases();
-              }
-              res();
-            };
-            if (typeof createImageBitmap === 'function') {
-              createImageBitmap(im).then(finish, () => finish(im));
-            } else if (typeof im.decode === 'function') {
-              im.decode().then(() => finish(im), () => finish(im));
-            } else {
-              finish(im);
-            }
-          };
-          im.onerror = () => {
-            imgs[i] = im;
-            bar.style.transform = `scaleX(${++loaded / COUNT})`;
-            res();
-          };
-          im.src = FRAMES + String(i).padStart(3, '0') + EXT;
+          im.onload = () => { finish(im); res(); };
+          im.onerror = () => { finish(null); res(); };
+          im.src = url;
         });
       }
       let batchStarted = false;
@@ -1832,7 +1826,7 @@
           if (!seen.has(i)) rest.push(i);
         }
         const queue = [...priority, ...rest];
-        const concurrency = isMobilePerf ? 6 : 10;
+        const concurrency = isMobilePerf ? 3 : 4;
         let idx = 0;
         async function worker() {
           while (idx < queue.length) {
@@ -1853,8 +1847,10 @@
         await load(DOOR_FRAME);
         if (window.scrollY > 5) {
           startRemainingFrames();
+        } else if (typeof requestIdleCallback === 'function') {
+          requestIdleCallback(startRemainingFrames, { timeout: 1500 });
         } else {
-          setTimeout(startRemainingFrames, 5500);
+          setTimeout(startRemainingFrames, 50);
         }
       })();
 
