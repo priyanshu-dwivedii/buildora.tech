@@ -60,6 +60,9 @@
           }
           setTimeout(runNextInit, 0);
         } else if (typeof ScrollTrigger !== 'undefined') {
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => ScrollTrigger.refresh());
+          }
           if (document.readyState === 'complete') {
             ScrollTrigger.refresh();
           } else {
@@ -157,8 +160,9 @@
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          if (lenisInstance) {
-            lenisInstance.scrollTo(target, {
+          const activeLenis = window.lenis || lenisInstance;
+          if (activeLenis) {
+            activeLenis.scrollTo(target, {
               offset: 0,
               duration: 1.2,
               easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
@@ -1126,7 +1130,7 @@
      - 0.78 -> 1.00: Holds flat, seamlessly transitions into Personal Films (Deadlock, Reze, Silksong)
      ========================================================================== */
   function initShortsFlipAndPersonal() {
-    const shortsRunway = document.getElementById('shorts');
+    const shortsRunway = document.getElementById('client-projects') || document.getElementById('shorts');
     if (!shortsRunway) return;
 
     const faceShorts = shortsRunway.querySelector('[data-shift-face="shorts"]');
@@ -1261,7 +1265,11 @@
           const cardProgressMap = [0.06, 0.21, 0.35, 0.52];
           const targetP = cardProgressMap[clamped] !== undefined ? cardProgressMap[clamped] : 0.06;
           const targetY = st.start + (st.end - st.start) * targetP;
-          window.scrollTo({ top: targetY, behavior: 'smooth' });
+          if (window.lenis) {
+            window.lenis.scrollTo(targetY, { duration: 1.0 });
+          } else {
+            window.scrollTo({ top: targetY, behavior: window.__SUHO_REDUCED_MOTION__ ? 'auto' : 'smooth' });
+          }
         }
       };
 
@@ -1408,7 +1416,7 @@
         onUpdate: (self) => {
           const p = self.progress;
           if (p < 0.70) {
-            setDockState('SHORTS', false);
+            setDockState('CLIENT PROJECTS', false);
           } else {
             setDockState('OFF THE CLOCK', true);
           }
@@ -2137,8 +2145,8 @@
     const sectionConfig = [
       { id: 'hero', label: 'HOME', dark: false },
       { id: 'about', label: 'ABOUT', dark: false },
-      { id: 'shorts', label: 'SHORTS', dark: false },
-      { id: 'personal-edits', label: 'OFF THE CLOCK', dark: true },
+      { id: 'client-projects', label: 'CLIENT PROJECTS', dark: false },
+      { id: 'demo-projects', label: 'DEMO PROJECTS', dark: true },
       { id: 'clients', label: 'CLIENTS', dark: false },
       { id: 'enquiry', label: 'ENQUIRE', dark: false },
       { id: 'contact', label: 'CONTACT', dark: true }
@@ -2147,7 +2155,7 @@
     if (typeof ScrollTrigger !== 'undefined') {
       sectionConfig.forEach(item => {
         const el = document.getElementById(item.id);
-        if (!el || item.id === 'about' || item.id === 'hero' || item.id === 'shorts' || item.id === 'personal-edits' || item.id === 'clients') return;
+        if (!el || item.id === 'about' || item.id === 'hero' || item.id === 'client-projects' || item.id === 'demo-projects' || item.id === 'clients') return;
         ScrollTrigger.create({
           trigger: el,
           start: 'top 50%',
