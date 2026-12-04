@@ -111,6 +111,8 @@
   }
 
   function initLenisScroll() {
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.__SUHO_REDUCED_MOTION__ = Boolean(prefersReducedMotion);
     const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
     document.documentElement.style.scrollBehavior = 'auto';
     if (document.body) document.body.style.scrollBehavior = 'auto';
@@ -120,8 +122,8 @@
       ScrollTrigger.config({ ignoreMobileResize: true });
     }
 
-    // On touch devices, native hardware-accelerated scroll is much smoother than Lenis RAF hijacking
-    if (!isTouchDevice && typeof Lenis !== 'undefined') {
+    // On touch devices or reduced motion, native hardware-accelerated scroll is used
+    if (!prefersReducedMotion && !isTouchDevice && typeof Lenis !== 'undefined') {
       lenisInstance = new Lenis({
         lerp: 0.09,
         smoothWheel: true,
@@ -162,7 +164,7 @@
               easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
             });
           } else {
-            target.scrollIntoView({ behavior: 'smooth' });
+            target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
           }
         }
       });
@@ -250,7 +252,7 @@
     const dock = document.getElementById('suho-floating-dock') || document.querySelector('.suho-floating-dock-container');
     const runway = document.getElementById('hero-runway') || hero;
 
-    if (cathedral && runway) {
+    if (cathedral && runway && !window.__SUHO_REDUCED_MOTION__) {
       gsap.set(cathedral, { transformOrigin: '50% 55%' });
       let lastHeroProgress = -1;
       ScrollTrigger.create({
@@ -517,7 +519,8 @@
       let lastShiftPhase = -1;
 
       const shiftTl = gsap.timeline({
-        scrollTrigger: {
+        paused: Boolean(window.__SUHO_REDUCED_MOTION__),
+        scrollTrigger: window.__SUHO_REDUCED_MOTION__ ? undefined : {
           trigger: aboutSection,
           start: 'top top',
           end: 'bottom bottom',
@@ -1061,7 +1064,7 @@
     }
 
     // Scroll-driven Moviola state machine
-    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    if (!window.__SUHO_REDUCED_MOTION__ && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       const totalReels = reelList.length;
       const state = { t: 0 };
       const easeSlide = gsap.parseEase('power2.inOut');
@@ -1395,7 +1398,8 @@
     if (coverTitle) gsap.set(coverTitle, { y: 15, opacity: 0.9 });
 
     flipTl = gsap.timeline({
-      scrollTrigger: {
+      paused: Boolean(window.__SUHO_REDUCED_MOTION__),
+      scrollTrigger: window.__SUHO_REDUCED_MOTION__ ? undefined : {
         trigger: shortsRunway,
         start: 'top top',
         end: 'bottom bottom',
@@ -1516,7 +1520,8 @@
 
     // Master ScrollTrigger scrubbing the gallery track horizontally
     const personalTl = gsap.timeline({
-      scrollTrigger: {
+      paused: Boolean(window.__SUHO_REDUCED_MOTION__),
+      scrollTrigger: window.__SUHO_REDUCED_MOTION__ ? undefined : {
         id: 'personal-films',
         trigger: scrollContainer,
         start: 'top top',
@@ -1625,8 +1630,9 @@
 
     // Master Scroll-linked scrub timeline
     const masterTl = gsap.timeline({
+      paused: Boolean(window.__SUHO_REDUCED_MOTION__),
       defaults: { ease: 'none' },
-      scrollTrigger: {
+      scrollTrigger: window.__SUHO_REDUCED_MOTION__ ? undefined : {
         id: 'clients',
         trigger: clientsSection,
         start: 'top top',
