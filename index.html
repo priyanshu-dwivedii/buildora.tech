@@ -1777,7 +1777,7 @@
         const ih = im ? (im.naturalHeight || im.height) : 0;
         if (!im || !iw || !ih) return;
         const w = innerWidth, h = innerHeight;
-        const d = Math.min(devicePixelRatio || 1, 2);
+        const d = Math.min(devicePixelRatio || 1, isMobilePerf ? 1.5 : 2);
         const doorCanvasLeft = document.getElementById('doorCanvasLeft');
         const doorCanvasRight = document.getElementById('doorCanvasRight');
         if (doorCanvasLeft && doorCanvasRight) {
@@ -1889,7 +1889,7 @@
 
       let lastCanvasWidth = innerWidth;
       function size() {
-        const d = Math.min(devicePixelRatio || 1, 2), w = innerWidth, h = innerHeight;
+        const d = Math.min(devicePixelRatio || 1, isMobilePerf ? 1.5 : 2), w = innerWidth, h = innerHeight;
         cv.width = w * d; cv.height = h * d; drawn = -1;
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = 'high';
