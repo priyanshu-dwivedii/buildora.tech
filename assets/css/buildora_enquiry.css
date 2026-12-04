@@ -49,7 +49,7 @@ section#enquiry,
   border-radius: clamp(18px, 2.4vw, 26px) !important;
   overflow: hidden !important;
   background-color: #08080a !important;
-  background-image: url('../img/contact_hero_fluid.jpg') !important;
+  background-image: url('../img/contact_hero_fluid.webp') !important;
   background-size: cover !important;
   background-position: center 42% !important;
   display: flex !important;
