@@ -26,6 +26,7 @@
 !assets/
 !assets/css/
 !assets/css/bundle.min.css
+!assets/css/bundle.purged.min.css
 !assets/css/buildora_enquiry.css
 !assets/css/hero_reference.css
 !assets/css/minimal_carousel.css
