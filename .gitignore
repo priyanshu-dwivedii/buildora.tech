@@ -50,6 +50,7 @@
 !assets/fonts/figtree/Figtree-VariableFont_wght.woff2
 
 !assets/img/
+!assets/img/*.webp
 !assets/img/Arrow.webp
 !assets/img/Logo_Buildora_Emblem_NoBG.webp
 !assets/img/Logo_Buildora_Emblem_White.webp
