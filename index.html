@@ -13,6 +13,25 @@
   <link rel="apple-touch-icon" href="./assets/img/favicon.png">
   <link rel="preload" as="image" href="./frames-mobile/000.webp" media="(max-width: 768px)" fetchpriority="high">
   <link rel="preload" as="image" href="./frames-1920/000.webp" media="(min-width: 769px)" fetchpriority="high">
+  <script>
+    (function () {
+      var hashMap = {
+        '#shorts': '#client-projects',
+        '#personal-films': '#demo-projects',
+        '#personal-edits': '#demo-projects-cover',
+        '#personal-edits-face': '#demo-projects-face'
+      };
+      var h = window.location.hash;
+      if (h && hashMap[h]) {
+        try {
+          history.replaceState(null, '', window.location.pathname + window.location.search + hashMap[h]);
+        } catch (e) {
+          window.location.hash = hashMap[h];
+        }
+        window.__SUHO_INITIAL_HASH__ = hashMap[h];
+      }
+    })();
+  </script>
   <link rel="preload" as="style" href="./assets/css/bundle.min.css?v=1.0"
     onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
@@ -151,7 +170,7 @@
     }
 
     #bh .hero-ref-headline {
-      font-family: 'Media Sans Semicondensed', 'Media sans extended', Impact, sans-serif !important;
+      font-family: Impact, 'Arial Black', sans-serif !important;
       font-weight: 700 !important;
       line-height: 0.92 !important;
       letter-spacing: -0.015em !important;
@@ -1786,9 +1805,16 @@
       window.updateDoorCanvases = updateDoorCanvases;
       window.bhImgs = imgs;
 
+      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const isConstrainedNetwork = Boolean(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
+      const loadingSet = new Set();
+
       function load(i) {
+        if (imgs[i] !== undefined || loadingSet.has(i)) return Promise.resolve(imgs[i]);
+        loadingSet.add(i);
         const url = FRAMES + String(i).padStart(3, '0') + EXT;
         const finish = (bmp) => {
+          loadingSet.delete(i);
           imgs[i] = bmp || null;
           bar.style.transform = `scaleX(${++loaded / COUNT})`;
           if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
@@ -1798,6 +1824,7 @@
             setTimeout(() => bar.style.opacity = 0, 400);
             updateDoorCanvases();
           }
+          return imgs[i];
         };
         if (typeof fetch === 'function' && typeof createImageBitmap === 'function') {
           return fetch(url)
@@ -1807,8 +1834,8 @@
         }
         return new Promise(res => {
           const im = new Image(); im.decoding = 'async';
-          im.onload = () => { finish(im); res(); };
-          im.onerror = () => { finish(null); res(); };
+          im.onload = () => { finish(im); res(im); };
+          im.onerror = () => { finish(null); res(null); };
           im.src = url;
         });
       }
@@ -1837,14 +1864,20 @@
         Promise.all(Array.from({ length: concurrency }, worker));
       }
 
-      ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
-        window.addEventListener(evt, startRemainingFrames, { once: true, passive: true });
-      });
+      if (!isConstrainedNetwork) {
+        ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+          window.addEventListener(evt, startRemainingFrames, { once: true, passive: true });
+        });
+      }
 
       (async () => {
         await load(0);
         draw(0);
         await load(DOOR_FRAME);
+        if (isConstrainedNetwork) {
+          setTimeout(() => bar.style.opacity = 0, 400);
+          return;
+        }
         if (window.scrollY > 5) {
           startRemainingFrames();
         } else if (typeof requestIdleCallback === 'function') {
@@ -1866,6 +1899,11 @@
       }
       function draw(i) {
         i = Math.round(i);
+        if (isConstrainedNetwork && i >= 0 && i < COUNT && imgs[i] === undefined && !loadingSet.has(i)) {
+          load(i).then(() => {
+            if (Math.round(cur) === i) { drawn = -1; draw(i); }
+          });
+        }
         const hasDims = (img) => img && (img.naturalWidth || img.width) > 0;
         let im = imgs[i];
         if (!hasDims(im)) { for (let k = 1; k < COUNT && !hasDims(im); k++) im = imgs[i - k] || imgs[i + k]; }   // nearest loaded frame

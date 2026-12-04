@@ -153,6 +153,28 @@
     }
 
     // Smooth scroll for anchor navigation links
+    function scrollToHashTarget(target) {
+      if (!target) return;
+      const activeLenis = window.lenis || lenisInstance;
+      if (activeLenis) {
+        activeLenis.scrollTo(target, {
+          offset: 0,
+          duration: 1.2,
+          easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
+        });
+      } else {
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    }
+
+    if (window.__SUHO_INITIAL_HASH__) {
+      const initialTarget = document.querySelector(window.__SUHO_INITIAL_HASH__);
+      if (initialTarget) {
+        requestAnimationFrame(() => scrollToHashTarget(initialTarget));
+      }
+      delete window.__SUHO_INITIAL_HASH__;
+    }
+
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener('click', (e) => {
         const href = anchor.getAttribute('href');
@@ -160,16 +182,7 @@
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          const activeLenis = window.lenis || lenisInstance;
-          if (activeLenis) {
-            activeLenis.scrollTo(target, {
-              offset: 0,
-              duration: 1.2,
-              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t))
-            });
-          } else {
-            target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-          }
+          scrollToHashTarget(target);
         }
       });
     });

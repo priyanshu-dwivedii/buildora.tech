@@ -237,7 +237,7 @@ html:has(body[style*="overflow: hidden"]) {
 }
 
 .hero-ref-headline {
-  font-family: 'Media Sans Semicondensed', 'Media sans extended', Impact, sans-serif;
+  font-family: Impact, 'Arial Black', sans-serif;
   font-weight: 700;
   line-height: 0.94;
   letter-spacing: -0.015em;

@@ -4376,8 +4376,43 @@ main.page-content-wrapper .cover-char,
   #pill,
   .service-card,
   .coverflow-card,
-  .about-team-card {
+  .about-team-card,
+  .sanctuary-btn-outline,
+  .about-hero-logo,
+  .selected-reel-module-scss-module__jyL1uW__controlLabel,
+  .client-nav-btn,
+  .client-pill,
+  .coverflow-category-pill,
+  .coverflow-score-pill {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+
+  .sanctuary-btn-outline {
+    background: rgba(16, 16, 15, 0.78) !important;
+  }
+
+  .about-hero-logo {
+    background: rgba(16, 16, 15, 0.85) !important;
+  }
+
+  .selected-reel-module-scss-module__jyL1uW__controlLabel {
+    background: rgba(16, 16, 15, 0.9) !important;
+  }
+
+  .client-nav-btn {
+    background: rgba(255, 255, 255, 0.96) !important;
+  }
+
+  .client-pill {
+    background: rgba(24, 24, 24, 0.88) !important;
+  }
+
+  .coverflow-category-pill {
+    background: rgba(0, 0, 0, 0.86) !important;
+  }
+
+  .coverflow-score-pill {
+    background: rgba(24, 24, 24, 0.85) !important;
   }
 }
