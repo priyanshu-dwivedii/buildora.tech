@@ -573,18 +573,34 @@ let currentH2Opacity = 0;
 let targetGrooveWidth = 0;
 let targetH2Opacity = 0;
 let animFrameId = null;
+let cachedGrooveDocTop = 0;
+let cachedGrooveHeight = 4;
+let cachedGrooveVh = window.innerHeight || 900;
+
+function refreshGrooveMetrics() {
+  if (!headlineGroove) return;
+  const scrollY = window.scrollY || window.pageYOffset;
+  const grooveRect = headlineGroove.getBoundingClientRect();
+  cachedGrooveDocTop = grooveRect.top + scrollY;
+  cachedGrooveHeight = headlineGroove.offsetHeight || 4;
+  cachedGrooveVh = window.innerHeight || 900;
+}
+
+if (headlineGroove) {
+  refreshGrooveMetrics();
+  window.addEventListener('resize', refreshGrooveMetrics, { passive: true });
+  if (typeof ScrollTrigger !== 'undefined') {
+    ScrollTrigger.addEventListener('refresh', refreshGrooveMetrics);
+  }
+}
 
 function computeScrollTargets() {
   if (!headlineGroove || !secondHeadline) return;
   const scrollY = window.scrollY || window.pageYOffset;
-  const vh = window.innerHeight;
+  const vh = cachedGrooveVh;
 
-  const grooveRect = headlineGroove.getBoundingClientRect();
-  const grooveDocTop = grooveRect.top + scrollY;
-  const grooveHeight = headlineGroove.offsetHeight || 4;
-
-  const totalTravel = vh + grooveHeight;
-  const progress = Math.max(0, Math.min(1, (scrollY + vh - grooveDocTop) / totalTravel));
+  const totalTravel = vh + cachedGrooveHeight;
+  const progress = Math.max(0, Math.min(1, (scrollY + vh - cachedGrooveDocTop) / totalTravel));
 
   if (progress <= 0.25) {
     targetGrooveWidth = 0;

@@ -251,6 +251,8 @@
     const runway = document.getElementById('hero-runway') || hero;
 
     if (cathedral && runway) {
+      gsap.set(cathedral, { transformOrigin: '50% 55%' });
+      let lastHeroProgress = -1;
       ScrollTrigger.create({
         trigger: runway,
         start: 'top top',
@@ -258,6 +260,8 @@
         scrub: true,
         onUpdate: (self) => {
           const p = self.progress;
+          if (Math.abs(p - lastHeroProgress) < 0.001) return;
+          lastHeroProgress = p;
 
           // 0. Update 3D WebGL Camera, continuous vertical energy beam & subtle dust particles
           if (window.SanctuaryWebGL && typeof window.SanctuaryWebGL.updateScroll === 'function') {
@@ -268,8 +272,7 @@
           const walkFactor = Math.min(1, p / 0.85);
           gsap.set(cathedral, {
             scale: 1 + walkFactor * 0.42,
-            yPercent: -walkFactor * 14,
-            transformOrigin: '50% 55%'
+            yPercent: -walkFactor * 14
           });
 
           // 2. Candlelights descend down and fade out
