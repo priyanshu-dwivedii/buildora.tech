@@ -51,6 +51,7 @@
 
 !assets/img/
 !assets/img/*.webp
+!assets/img/hero_bg_hd.webp
 !assets/img/Arrow.webp
 !assets/img/Logo_Buildora_Emblem_NoBG.webp
 !assets/img/Logo_Buildora_Emblem_White.webp

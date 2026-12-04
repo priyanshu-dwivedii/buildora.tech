@@ -470,10 +470,10 @@
     if (faceEnter) {
       gsap.set(faceEnter, {
         transformOrigin: '50% 50%',
-        transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(0.48)',
-        filter: isCompactPerf ? 'none' : 'blur(10px)',
-        opacity: 0,
-        borderRadius: '26px',
+        transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(1)',
+        filter: 'none',
+        opacity: 1,
+        borderRadius: '0px',
         boxShadow: '0 0 0 rgba(0, 0, 0, 0)',
         autoAlpha: 1,
         zIndex: 5
@@ -570,126 +570,7 @@
         }
       });
 
-      let currentWordIdx = 0;
-      const frameTracker = { frame: 0 };
-
-      // Phase 1: 0.00 -> 0.35 Scrub cathedral walk from Frame 0 to Frame 222
-      shiftTl.to(
-        frameTracker,
-        {
-          frame: 222,
-          ease: 'none',
-          duration: 0.35,
-          onUpdate: () => {
-            const fr = frameTracker.frame;
-            if (typeof window.drawHeroFrame === 'function') {
-              window.drawHeroFrame(fr);
-            }
-            if (window.heroWords && typeof window.swapHeroWord === 'function') {
-              let wi = 0;
-              window.heroWords.forEach((w, i) => { if (fr >= w[1]) wi = i; });
-              if (wi !== currentWordIdx) {
-                currentWordIdx = wi;
-                window.swapHeroWord(window.heroWords[wi][0]);
-              }
-            }
-          }
-        },
-        0
-      );
-
-      // Fade cues and copy smoothly during cathedral walk (delayed so copy stays crisp during the walk)
-      if (heroCue) {
-        shiftTl.to(heroCue, { opacity: 0, duration: 0.02 }, 0.01);
-      }
-      const targetsToFade = [heroCopy, heroCredit].filter(Boolean);
-      if (targetsToFade.length > 0) {
-        const fadeProps = isCompactPerf
-          ? { opacity: 0, y: -14, ease: 'power2.in', duration: 0.06 }
-          : { opacity: 0, filter: 'blur(8px)', ease: 'power2.in', duration: 0.06 };
-        shiftTl.to(targetsToFade, fadeProps, 0.28);
-      }
-      if (heroKeep) {
-        shiftTl.to(heroKeep, { opacity: 1, duration: 0.03 }, 0.01);
-        shiftTl.to(heroKeep, { opacity: 0, duration: 0.05 }, 0.28);
-      }
-
-      // At 0.35: Camera reaches closed gate (frame 222).
-      // Seamlessly switch to 3D Door Portal overlay (painted with Frame 222)
-      if (heroPortal) {
-        shiftTl.set(heroPortal, { autoAlpha: 1 }, 0.35);
-      }
-      if (heroStage) {
-        shiftTl.set(heroStage, { autoAlpha: 0, pointerEvents: 'none' }, 0.35);
-      }
-
-      // Phase 2: 0.35 -> 0.44 Doors swing open in 3D perspective, beam flares, About Us zooms in
-      if (doorLeafLeft) {
-        shiftTl.to(
-          doorLeafLeft,
-          {
-            transform: 'perspective(1200px) rotateY(90deg) translateZ(0)',
-            ease: 'power2.inOut',
-            duration: 0.09
-          },
-          0.35
-        );
-      }
-      if (doorLeafRight) {
-        shiftTl.to(
-          doorLeafRight,
-          {
-            transform: 'perspective(1200px) rotateY(-90deg) translateZ(0)',
-            ease: 'power2.inOut',
-            duration: 0.09
-          },
-          0.35
-        );
-      }
-      if (doorShadowLeft && doorShadowRight) {
-        shiftTl.to(
-          [doorShadowLeft, doorShadowRight],
-          {
-            backgroundColor: 'rgba(0, 0, 0, 0.55)',
-            ease: 'power1.in',
-            duration: 0.09
-          },
-          0.35
-        );
-      }
-      if (doorPortalBeam) {
-        shiftTl.to(
-          doorPortalBeam,
-          {
-            opacity: 1,
-            transform: 'translateX(-50%) scaleX(4)',
-            ease: 'power1.in',
-            duration: 0.04
-          },
-          0.35
-        );
-        shiftTl.to(
-          doorPortalBeam,
-          {
-            opacity: 0,
-            transform: 'translateX(-50%) scaleX(9)',
-            ease: 'power1.out',
-            duration: 0.05
-          },
-          0.39
-        );
-      }
-      if (faceEnter) {
-        const enterProps = {
-          transform: 'perspective(1400px) rotate(0deg) rotateY(0deg) scale(1)',
-          opacity: 1,
-          borderRadius: '0px',
-          ease: 'power2.out',
-          duration: 0.09
-        };
-        if (!isCompactPerf) enterProps.filter = 'blur(0px)';
-        shiftTl.to(faceEnter, enterProps, 0.35);
-      }
+      // Hero frame sequence and door portal scroll animation removed; About starts visible.
       if (heroPortal) {
         shiftTl.to(
           heroPortal,

@@ -11,8 +11,7 @@
   <title>Buildora Tech — Imagine. Build. Evolve.</title>
   <link rel="icon" type="image/png" href="./assets/img/favicon.png">
   <link rel="apple-touch-icon" href="./assets/img/favicon.png">
-  <link rel="preload" as="image" href="./frames-mobile/000.webp" media="(max-width: 768px)" fetchpriority="high">
-  <link rel="preload" as="image" href="./frames-1920/000.webp" media="(min-width: 769px)" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/img/hero_bg_hd.webp" fetchpriority="high">
   <script>
     (function () {
       var hashMap = {
@@ -54,30 +53,17 @@
       background: #000
     }
 
-    [data-shift-face="enter"] {
-      opacity: 0;
-      visibility: hidden;
-    }
-
-    #bh,
-    #bh * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0
-    }
-
     #bh {
       --dim: rgba(236, 235, 234, .6);
       font-family: 'Figtree', system-ui, sans-serif;
       color: #ecebea;
       background: #000;
-      position: absolute;
-      inset: 0;
+      position: relative;
       width: 100%;
-      height: 100%;
+      height: 100svh;
       z-index: 15;
       pointer-events: auto;
-      will-change: opacity, visibility
+      overflow: hidden;
     }
 
     #bh .hero {
@@ -706,96 +692,71 @@
 
   <!-- Preserved Existing Sections Below About Block -->
   <main class="page-content-wrapper" id="content-wrapper" data-theme="suho">
+    <!-- 1. HD Static Cathedral Hero -->
+    <div id="bh">
+      <section class="hero">
+        <div class="stage">
+          <img src="./assets/img/hero_bg_hd.webp" alt="" width="3840" height="1840" fetchpriority="high" decoding="async"
+            style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;">
+          <div class="copy">
+            <!-- Brand Identity & Tagline -->
+            <div class="hero-brand-badge">
+              <span class="hero-brand-name">Buildora Tech</span>
+              <span class="hero-brand-dot">&bull;</span>
+              <span class="hero-brand-tagline">Imagine. Build. Evolve.</span>
+            </div>
+
+            <!-- Interactive Headline with Solid/Outline Hover -->
+            <div class="hero-ref-headline-wrap" id="heroHeadlineWrap">
+              <div class="hero-headline-mask">
+                <h1 class="hero-ref-headline hero-ref-headline-1">Web &amp; AI</h1>
+              </div>
+              <div class="hero-headline-mask">
+                <div class="hero-ref-headline hero-ref-headline-2">Engineering</div>
+              </div>
+            </div>
+
+            <!-- Rotating Services / Focus Line -->
+            <div class="hero-focus-line">
+              <span class="hero-focus-lead">Crafting experiences through</span>
+              <span class="word" aria-live="polite">Custom Websites</span>
+            </div>
+
+            <!-- CTA Action Buttons -->
+            <div class="hero-action-buttons">
+              <a href="javascript:void(0)" role="button" class="hero-btn-pill open-form-cta"
+                data-open-form="true">Start a Project <span class="hero-arrow">&nearr;</span></a>
+              <a href="#client-projects" class="hero-link-underline">Explore Work <span class="hero-arrow">&nearr;</span></a>
+            </div>
+
+            <!-- Scroll Explore Cue -->
+            <div class="cue"><svg viewBox="0 0 12 22" fill="none" stroke="currentColor">
+                <path d="M6 1v19M1 15l5 5 5-5" />
+              </svg>Scroll to explore</div>
+          </div>
+          <!-- Left/Right Cursor Follower & Scroll Cues -->
+          <div class="hero-cursor-follower" id="heroCursorFollower" aria-hidden="true">
+            <div class="hero-cursor-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M7 17L17 7M7 7h10v10" />
+              </svg>
+            </div>
+          </div>
+          <div class="credit">
+            <span>ESTD. SINCE 2025 &middot; BASED IN INDIA</span>
+            <span class="credit-line" aria-hidden="true"></span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <div id="about" class="universe-shift-module-scss-module__QD6A3G__runway" data-universe-shift="panel"
       data-shift-gesture="panel" data-nav-section="about" data-shift-enter="true" data-threshold-state="idle">
       <div class="universe-shift-module-scss-module__QD6A3G__viewport">
-
-        <!-- 1. Pinned Cathedral Hero Walk Stage -->
-        <div id="bh">
-          <section class="hero">
-            <div class="stage">
-              <canvas></canvas>
-              <div class="copy">
-                <!-- Brand Identity & Tagline -->
-                <div class="hero-brand-badge">
-                  <span class="hero-brand-name">Buildora Tech</span>
-                  <span class="hero-brand-dot">&bull;</span>
-                  <span class="hero-brand-tagline">Imagine. Build. Evolve.</span>
-                </div>
-
-                <!-- Interactive Headline with Solid/Outline Hover -->
-                <div class="hero-ref-headline-wrap" id="heroHeadlineWrap">
-                  <div class="hero-headline-mask">
-                    <h1 class="hero-ref-headline hero-ref-headline-1">Web &amp; AI</h1>
-                  </div>
-                  <div class="hero-headline-mask">
-                    <div class="hero-ref-headline hero-ref-headline-2">Engineering</div>
-                  </div>
-                </div>
-
-                <!-- Rotating Services / Focus Line -->
-                <div class="hero-focus-line">
-                  <span class="hero-focus-lead">Crafting experiences through</span>
-                  <span class="word" aria-live="polite">Custom Websites</span>
-                </div>
-
-                <!-- CTA Action Buttons -->
-                <div class="hero-action-buttons">
-                  <a href="javascript:void(0)" role="button" class="hero-btn-pill open-form-cta"
-                    data-open-form="true">Start a Project <span class="hero-arrow">&nearr;</span></a>
-                  <a href="#client-projects" class="hero-link-underline">Explore Work <span class="hero-arrow">&nearr;</span></a>
-                </div>
-
-                <!-- Scroll Explore Cue -->
-                <div class="cue"><svg viewBox="0 0 12 22" fill="none" stroke="currentColor">
-                    <path d="M6 1v19M1 15l5 5 5-5" />
-                  </svg>Scroll to explore</div>
-              </div>
-              <!-- Left/Right Cursor Follower & Scroll Cues -->
-              <div class="hero-cursor-follower" id="heroCursorFollower" aria-hidden="true">
-                <div class="hero-cursor-badge">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M7 17L17 7M7 7h10v10" />
-                  </svg>
-                </div>
-              </div>
-              <div class="credit">
-                <span>ESTD. SINCE 2025 &middot; BASED IN INDIA</span>
-                <span class="credit-line" aria-hidden="true"></span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" />
-                </svg>
-              </div>
-              <div class="keep"><span>Keep scrolling</span><svg width="8" height="12" viewBox="0 0 8 12" fill="none"
-                  stroke="currentColor">
-                  <path d="M4 0v11M1 8l3 3 3-3" />
-                </svg></div>
-              <div class="load"></div>
-            </div>
-          </section>
-        </div>
-
-        <!-- 3D Cathedral Door Opening & Zoom-In Portal Overlay -->
-        <div class="hero-door-portal is-active" id="heroDoorPortal" aria-hidden="true">
-          <div class="door-portal-inner" id="doorPortalInner">
-            <div class="door-portal-beam" id="doorPortalBeam"></div>
-          </div>
-
-          <!-- Left Door Leaf -->
-          <div class="door-leaf door-leaf-left" id="doorLeafLeft">
-            <canvas class="door-leaf-canvas" id="doorCanvasLeft"></canvas>
-            <div class="door-leaf-edge left-edge"></div>
-            <div class="door-leaf-dark-shadow" id="doorShadowLeft"></div>
-          </div>
-
-          <!-- Right Door Leaf -->
-          <div class="door-leaf door-leaf-right" id="doorLeafRight">
-            <canvas class="door-leaf-canvas" id="doorCanvasRight"></canvas>
-            <div class="door-leaf-edge right-edge"></div>
-            <div class="door-leaf-dark-shadow" id="doorShadowRight"></div>
-          </div>
-        </div>
 
         <div class="universe-shift-module-scss-module__QD6A3G__void" data-shift-void="true" data-effect-state="waiting"
           aria-hidden="true"
@@ -1754,190 +1715,16 @@
     (() => {
       const isMobilePerf = matchMedia('(max-width: 768px), (pointer: coarse)').matches;
       const isFinePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-      /* ---------- EDIT THESE ---------- */
-      const FRAMES = isMobilePerf ? './frames-mobile/' : './frames-1920/', COUNT = 242, EXT = '.webp', DOOR_FRAME = 222;
-      const WORDS = [['Custom Websites', 0], ['AI Agents', 80], ['AI Automation', 160]]; // [text, frame it appears at]
-      const root = document.getElementById('bh'), $ = s => root.querySelector(s);
-      const hero = $('.hero'), cv = $('canvas'), ctx = cv.getContext('2d', { alpha: false });
-      const wordEl = $('.word'), copy = $('.copy'), cue = $('.cue'), keep = $('.keep'), credit = $('.credit'),
-        pill = $('#pill'), pillLabel = $('#pillLabel'), about = document.getElementById('about'), bar = $('.load');
-      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-      /* ---- frame sequence ---- */
-      const imgs = new Array(COUNT); let loaded = 0, drawn = -1;
-      let doorCanvasesDrawn = false;
-
-      function updateDoorCanvases() {
-        const im = imgs[DOOR_FRAME] || imgs[220] || imgs[200];
-        const iw = im ? (im.naturalWidth || im.width) : 0;
-        const ih = im ? (im.naturalHeight || im.height) : 0;
-        if (!im || !iw || !ih) return;
-        const w = innerWidth, h = innerHeight;
-        const d = Math.min(devicePixelRatio || 1, isMobilePerf ? 1.5 : 2);
-        const doorCanvasLeft = document.getElementById('doorCanvasLeft');
-        const doorCanvasRight = document.getElementById('doorCanvasRight');
-        if (doorCanvasLeft && doorCanvasRight) {
-          const halfW = Math.round((w / 2) * d);
-          const fullH = Math.round(h * d);
-          const fullW = Math.round(w * d);
-
-          doorCanvasLeft.width = halfW;
-          doorCanvasLeft.height = fullH;
-          doorCanvasRight.width = halfW;
-          doorCanvasRight.height = fullH;
-
-          const ctxL = doorCanvasLeft.getContext('2d');
-          const ctxR = doorCanvasRight.getContext('2d');
-
-          const s = Math.max(fullW / iw, fullH / ih);
-          const dw = iw * s, dh = ih * s;
-          const dx = (fullW - dw) / 2, dy = (fullH - dh) / 2;
-
-          ctxL.drawImage(im, dx, dy, dw, dh);
-          ctxR.drawImage(im, dx - halfW, dy, dw, dh);
-          doorCanvasesDrawn = true;
-        }
+      const root = document.getElementById('bh');
+      const wordEl = root ? root.querySelector('.word') : null;
+      const WORDS = ['Custom Websites', 'AI Agents', 'AI Automation'];
+      if (wordEl) {
+        let wi = 0;
+        setInterval(() => {
+          wi = (wi + 1) % WORDS.length;
+          wordEl.textContent = WORDS[wi];
+        }, 3200);
       }
-      window.updateDoorCanvases = updateDoorCanvases;
-      window.bhImgs = imgs;
-
-      const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-      const isConstrainedNetwork = Boolean(conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g'));
-      const loadingSet = new Set();
-
-      function load(i) {
-        if (imgs[i] !== undefined || loadingSet.has(i)) return Promise.resolve(imgs[i]);
-        loadingSet.add(i);
-        const url = FRAMES + String(i).padStart(3, '0') + EXT;
-        const finish = (bmp) => {
-          loadingSet.delete(i);
-          imgs[i] = bmp || null;
-          bar.style.transform = `scaleX(${++loaded / COUNT})`;
-          if (i === DOOR_FRAME || (loaded === COUNT && !doorCanvasesDrawn)) {
-            updateDoorCanvases();
-          }
-          if (loaded === COUNT) {
-            setTimeout(() => bar.style.opacity = 0, 400);
-            updateDoorCanvases();
-          }
-          return imgs[i];
-        };
-        if (typeof fetch === 'function' && typeof createImageBitmap === 'function') {
-          return fetch(url)
-            .then(r => (r.ok ? r.blob() : Promise.reject()))
-            .then(blob => createImageBitmap(blob))
-            .then(finish, () => finish(null));
-        }
-        return new Promise(res => {
-          const im = new Image(); im.decoding = 'async';
-          im.onload = () => { finish(im); res(im); };
-          im.onerror = () => { finish(null); res(null); };
-          im.src = url;
-        });
-      }
-      let batchStarted = false;
-      function startRemainingFrames() {
-        if (batchStarted) return;
-        batchStarted = true;
-        const priority = [];
-        for (let i = 8; i < COUNT; i += 8) {
-          if (i !== DOOR_FRAME) priority.push(i);
-        }
-        const seen = new Set([0, DOOR_FRAME, ...priority]);
-        const rest = [];
-        for (let i = 1; i < COUNT; i++) {
-          if (!seen.has(i)) rest.push(i);
-        }
-        const queue = [...priority, ...rest];
-        const concurrency = isMobilePerf ? 3 : 4;
-        let idx = 0;
-        async function worker() {
-          while (idx < queue.length) {
-            const next = queue[idx++];
-            await load(next);
-          }
-        }
-        Promise.all(Array.from({ length: concurrency }, worker));
-      }
-
-      if (!isConstrainedNetwork) {
-        ['scroll', 'wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
-          window.addEventListener(evt, startRemainingFrames, { once: true, passive: true });
-        });
-      }
-
-      (async () => {
-        await load(0);
-        draw(0);
-        await load(DOOR_FRAME);
-        if (isConstrainedNetwork) {
-          setTimeout(() => bar.style.opacity = 0, 400);
-          return;
-        }
-        if (window.scrollY > 5) {
-          startRemainingFrames();
-        } else if (typeof requestIdleCallback === 'function') {
-          requestIdleCallback(startRemainingFrames, { timeout: 1500 });
-        } else {
-          setTimeout(startRemainingFrames, 50);
-        }
-      })();
-
-      let lastCanvasWidth = innerWidth;
-      function size() {
-        const d = Math.min(devicePixelRatio || 1, isMobilePerf ? 1.5 : 2), w = innerWidth, h = innerHeight;
-        cv.width = w * d; cv.height = h * d; drawn = -1;
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        doorCanvasesDrawn = false;
-        updateDoorCanvases();
-        draw(0);
-      }
-      function draw(i) {
-        i = Math.round(i);
-        if (isConstrainedNetwork && i >= 0 && i < COUNT && imgs[i] === undefined && !loadingSet.has(i)) {
-          load(i).then(() => {
-            if (Math.round(cur) === i) { drawn = -1; draw(i); }
-          });
-        }
-        const hasDims = (img) => img && (img.naturalWidth || img.width) > 0;
-        let im = imgs[i];
-        if (!hasDims(im)) { for (let k = 1; k < COUNT && !hasDims(im); k++) im = imgs[i - k] || imgs[i + k]; }   // nearest loaded frame
-        if (!hasDims(im) || i === drawn) return;
-        drawn = i;
-        const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
-        const cw = cv.width, ch = cv.height, s = Math.max(cw / iw, ch / ih);
-        const w = iw * s, h = ih * s;
-        ctx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h);
-      }
-      window.drawHeroFrame = draw;
-      addEventListener('resize', () => {
-        // Ignore height-only mobile URL bar resize jitter mid-scroll
-        if (isMobilePerf && innerWidth === lastCanvasWidth) return;
-        lastCanvasWidth = innerWidth;
-        size();
-      }, { passive: true });
-      size();
-
-      /* ---- scramble word swap ---- */
-      const GL = '!<>-_\\/[]{}=+*^?#abcdefghijklmnop'; let scr = 0;
-      function swap(to) {
-        if (!wordEl) return;
-        if (isMobilePerf) {
-          wordEl.textContent = to;
-          return;
-        }
-        const from = wordEl.textContent.replace(/\s+$/, ''), len = Math.max(from.length, to.length);
-        const q = [...Array(len)].map((_, i) => ({ f: from[i] || '', t: to[i] || '', s: Math.random() * 12 | 0, e: 12 + Math.random() * 16 | 0 }));
-        cancelAnimationFrame(scr); let fr = 0;
-        (function step() {
-          let out = '', done = 0;
-          q.forEach(c => { if (fr >= c.e) { done++; out += c.t; } else if (fr >= c.s) { if (!c.c || Math.random() < .3) c.c = GL[Math.random() * GL.length | 0]; out += `<i>${c.c}</i>`; } else out += c.f; });
-          wordEl.innerHTML = out; fr++; if (done < len) scr = requestAnimationFrame(step);
-        })();
-      }
-      window.swapHeroWord = swap;
-      window.heroWords = WORDS;
 
       // Headline hover solid/outline swap & custom magnetic cursor
       const headlineWrap = document.getElementById('heroHeadlineWrap');
