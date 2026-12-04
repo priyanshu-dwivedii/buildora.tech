@@ -17,6 +17,10 @@
 !frames/*.webp
 !frames-mobile/
 !frames-mobile/*.webp
+!frames-1920/
+!frames-1920/*.webp
+!scripts/
+!scripts/build_1920_frames.js
 
 # Used assets only
 !assets/
