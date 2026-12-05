@@ -128,9 +128,9 @@
     // On touch devices or reduced motion, native hardware-accelerated scroll is used
     if (!prefersReducedMotion && !isTouchDevice && typeof Lenis !== 'undefined') {
       lenisInstance = new Lenis({
-        lerp: 0.16,
+        lerp: 0.09,
         smoothWheel: true,
-        wheelMultiplier: 1.15,
+        wheelMultiplier: 1.0,
         touchMultiplier: 1.5,
         syncTouch: false,
         autoResize: true
@@ -541,7 +541,7 @@
           trigger: aboutSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? true : 0.35,
+          scrub: isCompactPerf ? true : 0.8,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
@@ -939,7 +939,7 @@
           trigger: workSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? true : 0.35,
+          scrub: isCompactPerf ? true : 0.65,
           onUpdate: (self) => {
             const rawT = self.progress * totalReels * 2;
             const reelIdx = Math.min(Math.floor(rawT / 2), totalReels - 1);
@@ -1514,7 +1514,7 @@
         trigger: clientsSection,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isCompactPerf ? true : 0.35,
+        scrub: isCompactPerf ? true : 0.75,
         invalidateOnRefresh: true,
         onEnter: () => {
           clientsSection.dataset.entry = 'active';

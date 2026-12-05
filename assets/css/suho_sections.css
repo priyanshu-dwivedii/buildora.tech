@@ -925,7 +925,7 @@ body {
   margin-top: 0 !important;
   position: relative !important;
   z-index: 10 !important;
-  height: calc(4.2 * var(--screen, 100vh)) !important;
+  height: calc(11.5 * var(--screen, 100vh)) !important;
   background-color: #000000 !important;
 }
 
@@ -2080,7 +2080,7 @@ body {
   position: relative !important;
   z-index: 15 !important;
   margin-top: calc(-1 * var(--screen, 100vh)) !important;
-  height: calc(3.0 * var(--screen, 100vh)) !important;
+  height: calc(6 * var(--screen, 100vh)) !important;
   background-color: #000000 !important;
   box-sizing: border-box !important;
 }
@@ -3764,7 +3764,7 @@ main.page-content-wrapper .cover-char,
 }
 
 .scroll-container {
-  height: calc(3.0 * var(--screen, 100vh)) !important;
+  height: calc(5 * var(--screen, 100vh)) !important;
   position: relative !important;
   background-color: #000000 !important;
 }
