@@ -657,16 +657,16 @@
               return -Math.max(0, h - vh + 60);
             },
             ease: 'none',
-            duration: 0.58
+            duration: 0.48
           },
           0
         );
       }
 
-      // Phase 4: 0.58 -> 0.61 Hold flat while reading team section
-      shiftTl.to({}, { duration: 0.03 }, 0.58);
+      // Phase 4: 0.48 -> 0.51 Hold flat while reading team section
+      shiftTl.to({}, { duration: 0.03 }, 0.48);
 
-      // Phase 5: 0.61 -> 0.66 Card lifts off and tilts into 3D perspective with rounded corners
+      // Phase 5: 0.51 -> 0.56 Card lifts off and tilts into 3D perspective with rounded corners
       const liftProps = {
         transform: 'perspective(1400px) rotate(-4.5deg) rotateY(18deg) scale(0.72)',
         borderRadius: '26px',
@@ -676,9 +676,9 @@
       if (!isCompactPerf) {
         liftProps.boxShadow = '0 3.5rem 7rem rgba(2, 2, 6, 0.62)';
       }
-      shiftTl.to(faceEnter, liftProps, 0.61);
+      shiftTl.to(faceEnter, liftProps, 0.51);
 
-      // Phase 6: 0.66 -> 0.70 Front face flips edge-on (18deg -> 90deg)
+      // Phase 6: 0.56 -> 0.60 Front face flips edge-on (18deg -> 90deg)
       shiftTl.to(
         faceEnter,
         {
@@ -688,9 +688,9 @@
           ease: 'power1.in',
           duration: 0.04
         },
-        0.66
+        0.56
       );
-      shiftTl.set(faceEnter, { autoAlpha: 0 }, 0.70);
+      shiftTl.set(faceEnter, { autoAlpha: 0 }, 0.60);
 
       // Back face ("On the clock.") takes over at -90deg
       shiftTl.set(
@@ -701,10 +701,10 @@
           borderRadius: '26px',
           boxShadow: '0 3.5rem 7rem rgba(2, 2, 6, 0.62)'
         },
-        0.70
+        0.60
       );
 
-      // Phase 7: 0.70 -> 0.74 Back face flips from -90deg into view
+      // Phase 7: 0.60 -> 0.64 Back face flips from -90deg into view
       shiftTl.to(
         faceFrom,
         {
@@ -714,10 +714,10 @@
           ease: 'power1.out',
           duration: 0.04
         },
-        0.70
+        0.60
       );
 
-      // Phase 8: 0.74 -> 0.78 Card expands to fullscreen flat
+      // Phase 8: 0.64 -> 0.68 Card expands to fullscreen flat
       shiftTl.to(
         faceFrom,
         {
@@ -727,13 +727,13 @@
           ease: 'power2.inOut',
           duration: 0.04
         },
-        0.74
+        0.64
       );
 
-      // Phase 9: 0.78 -> 0.81 Hold fullscreen black "On the clock."
-      shiftTl.to({}, { duration: 0.03 }, 0.78);
+      // Phase 9: 0.68 -> 0.71 Hold fullscreen black "On the clock."
+      shiftTl.to({}, { duration: 0.03 }, 0.68);
 
-      // Phase 10: 0.81 -> 0.87 Diagonal Paper Threshold Wipe (Authentic Suho Reference)
+      // Phase 10: 0.71 -> 0.78 Diagonal Paper Threshold Wipe
       if (whiteField) {
         shiftTl.fromTo(
           whiteField,
@@ -745,7 +745,7 @@
             ease: 'sine.in',
             duration: 0.015
           },
-          0.81
+          0.71
         );
         shiftTl.to(
           whiteField,
@@ -754,7 +754,7 @@
             ease: 'sine.inOut',
             duration: 0.025
           },
-          0.825
+          0.725
         );
         shiftTl.to(
           whiteField,
@@ -763,7 +763,7 @@
             ease: 'sine.out',
             duration: 0.015
           },
-          0.85
+          0.75
         );
         shiftTl.to(
           whiteField,
@@ -772,25 +772,23 @@
             ease: 'power1.out',
             duration: 0.015
           },
-          0.865
+          0.765
         );
       }
 
-      // Phase 11: 0.88 -> 0.91 Hold paper stable and clear for reading
-      shiftTl.to({}, { duration: 0.03 }, 0.88);
+      // Phase 11: 0.78 -> 0.80 Hold paper stable and clear for reading
+      shiftTl.to({}, { duration: 0.02 }, 0.78);
 
-      // Phase 12: 0.91 -> 1.00 Seamless transition as #shorts glides across clean paper
-      shiftTl.to({}, { duration: 0.09 }, 0.91);
+      // Phase 12: 0.88 -> 1.00 Seamless transition as #client-projects glides across clean paper
+      shiftTl.to({}, { duration: 0.12 }, 0.88);
 
       // Phase 9: Optional handoff if faceTo exists
       if (faceTo) {
-        // 0.90 -> 0.92: Dissolve out faceFrom, reveal faceTo on pure paper background
-        shiftTl.to(faceFrom, { autoAlpha: 0, duration: 0.02, ease: 'power1.in' }, 0.90);
-        shiftTl.to(faceTo, { autoAlpha: 1, duration: 0.02, ease: 'power1.out' }, 0.90);
+        // 0.79 -> 0.81: Dissolve out faceFrom, reveal faceTo on pure paper background
+        shiftTl.to(faceFrom, { autoAlpha: 0, duration: 0.02, ease: 'power1.in' }, 0.79);
+        shiftTl.to(faceTo, { autoAlpha: 1, duration: 0.02, ease: 'power1.out' }, 0.79);
 
-        // 0.92 -> 0.97: Authentic character write-in animation (createWriteTextTween)
-        // Midpoint matches Image 1 ("A selection o")
-        // End matches Image 2 (full 3-line statement)
+        // 0.81 -> 0.87: Authentic character write-in animation
         if (chars.length > 0) {
           shiftTl.to(
             chars,
@@ -801,12 +799,12 @@
               ease: 'power2.out',
               stagger: { amount: 0.035, from: 'start' }
             },
-            0.92
+            0.81
           );
         }
 
-        // 0.97 -> 0.985: Hold full typed statement for reading
-        shiftTl.to({}, { duration: 0.015 });
+        // 0.87 -> 0.90: Hold full typed statement before #client-projects slides up
+        shiftTl.to({}, { duration: 0.03 }, 0.87);
 
         // 0.985 -> 1.00: Showreel video fades and slides smoothly into view underneath
         if (reel) {
