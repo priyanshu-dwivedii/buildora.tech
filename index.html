@@ -58,12 +58,18 @@
       font-family: 'Figtree', system-ui, sans-serif;
       color: #ecebea;
       background: #000;
-      position: relative;
+      position: sticky;
+      top: 0;
       width: 100%;
       height: 100svh;
-      z-index: 15;
+      z-index: 1;
       pointer-events: auto;
       overflow: hidden;
+    }
+
+    #about {
+      position: relative;
+      z-index: 2;
     }
 
     #bh .hero {
