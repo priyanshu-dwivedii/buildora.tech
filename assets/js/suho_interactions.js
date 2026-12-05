@@ -541,7 +541,7 @@
           trigger: aboutSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? 0.35 : 0.8,
+          scrub: isCompactPerf ? true : 0.8,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
             const p = self.progress;
@@ -939,7 +939,7 @@
           trigger: workSection,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: isCompactPerf ? 0.35 : 0.65,
+          scrub: isCompactPerf ? true : 0.65,
           onUpdate: (self) => {
             const rawT = self.progress * totalReels * 2;
             const reelIdx = Math.min(Math.floor(rawT / 2), totalReels - 1);
@@ -1201,10 +1201,12 @@
 
       // Pointer / mouse drag swipe
       let startX = 0;
+      let startY = 0;
       let isPointerDown = false;
       coverflowStage.addEventListener('pointerdown', (e) => {
         if (e.target.closest('a')) return;
         startX = e.clientX;
+        startY = e.clientY;
         isPointerDown = true;
         if (e.pointerType !== 'touch') {
           try { coverflowStage.setPointerCapture(e.pointerId); } catch (_) { }
@@ -1215,9 +1217,10 @@
         if (!isPointerDown) return;
         isPointerDown = false;
         try { coverflowStage.releasePointerCapture(e.pointerId); } catch (_) { }
-        const diff = e.clientX - startX;
-        if (Math.abs(diff) > 35) {
-          if (diff < 0) goToCard(activeIndex + 1);
+        const diffX = e.clientX - startX;
+        const diffY = e.clientY - startY;
+        if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY) * 1.6) {
+          if (diffX < 0) goToCard(activeIndex + 1);
           else goToCard(activeIndex - 1);
         }
       });
@@ -1232,7 +1235,12 @@
         if (e.key === 'ArrowRight') goToCard(activeIndex + 1);
       });
 
-      window.addEventListener('resize', () => updateCoverflow(activeIndex));
+      let lastCoverflowW = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (isCompactPerf && window.innerWidth === lastCoverflowW) return;
+        lastCoverflowW = window.innerWidth;
+        updateCoverflow(activeIndex);
+      });
       updateCoverflow(activeIndex);
     }
 
@@ -1506,7 +1514,7 @@
         trigger: clientsSection,
         start: 'top top',
         end: 'bottom bottom',
-        scrub: isCompactPerf ? 0.35 : 0.75,
+        scrub: isCompactPerf ? true : 0.75,
         invalidateOnRefresh: true,
         onEnter: () => {
           clientsSection.dataset.entry = 'active';

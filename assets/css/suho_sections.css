@@ -4415,4 +4415,12 @@ main.page-content-wrapper .cover-char,
   .coverflow-score-pill {
     background: rgba(24, 24, 24, 0.85) !important;
   }
+
+  :root {
+    --screen: 100svh !important;
+  }
+
+  .client-coverflow-stage {
+    touch-action: pan-y !important;
+  }
 }
