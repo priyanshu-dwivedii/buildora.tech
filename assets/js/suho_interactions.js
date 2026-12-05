@@ -634,51 +634,18 @@
         const principlesHeadline = aboutScrollInner.querySelector('.about-principles-block .about-headline');
         const principlesChars = splitHeadlineChars(principlesHeadline);
         if (principlesChars.length > 0) {
-          gsap.set(principlesChars, { opacity: 0.16, y: 3 });
-          shiftTl.to(
-            principlesChars,
-            {
-              opacity: 1,
-              y: 0,
-              ease: 'power2.out',
-              stagger: { amount: 0.042, from: 'start' },
-              duration: 0.008
-            },
-            0.435
-          );
+          gsap.set(principlesChars, { opacity: 1, y: 0 });
         }
 
         const principleCards = aboutScrollInner.querySelectorAll('.about-principles-block .about-principle-card');
         if (principleCards.length > 0) {
-          gsap.set(principleCards, { opacity: 0.25, y: 20 });
-          shiftTl.to(
-            principleCards,
-            {
-              opacity: 1,
-              y: 0,
-              ease: 'power2.out',
-              stagger: 0.005,
-              duration: 0.02
-            },
-            0.44
-          );
+          gsap.set(principleCards, { opacity: 1, y: 0 });
         }
 
         const teamHeadline = aboutScrollInner.querySelector('.about-team-block .about-team-headline');
         const teamChars = splitHeadlineChars(teamHeadline);
         if (teamChars.length > 0) {
-          gsap.set(teamChars, { opacity: 0.16, y: 3 });
-          shiftTl.to(
-            teamChars,
-            {
-              opacity: 1,
-              y: 0,
-              ease: 'power2.out',
-              stagger: { amount: 0.036, from: 'start' },
-              duration: 0.008
-            },
-            0.505
-          );
+          gsap.set(teamChars, { opacity: 1, y: 0 });
         }
 
         shiftTl.to(
@@ -690,9 +657,9 @@
               return -Math.max(0, h - vh + 60);
             },
             ease: 'none',
-            duration: 0.14
+            duration: 0.58
           },
-          0.44
+          0
         );
       }
 
